@@ -439,7 +439,7 @@ ul.task-list li input[type="checkbox"] {
 
   <form id="lookup" autocomplete="off">
     <label class="sr" for="cid">Certificate number</label>
-    <input type="text" class="form-control" id="cid" name="id" placeholder="e.g. PKS-0001" maxlength="40" spellcheck="false">
+    <input type="text" class="form-control" id="cid" name="id" placeholder="e.g. 202612SA4821KQTX" maxlength="40" spellcheck="false">
     <button type="submit" class="btn btn-primary">Check certificate</button>
   </form>
 
@@ -454,8 +454,8 @@ ul.task-list li input[type="checkbox"] {
 <script>
 (function () {
   'use strict';
-  var REGISTRY_URL = '../certificates.json';   // the page now lives in verify/
-  var IMG_PATH = /^certificates\/[A-Za-z0-9_-]+\.(jpe?g|png|webp)$/i;
+  var LOCK_DIR = '../certificates/';   // the page lives in verify/
+  var IMG_DATA = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
   var ID_OK = /^[A-Z0-9][A-Z0-9-]{0,39}$/;
   var form = document.getElementById('lookup');
   var input = document.getElementById('cid');
@@ -471,6 +471,26 @@ ul.task-list li input[type="checkbox"] {
     var box = el('div', 'status ' + kind); box.setAttribute('role', 'status'); box.innerHTML = ICONS[kind];
     var t = el('div'); t.appendChild(el('strong', null, title)); t.appendChild(el('span', null, text)); box.appendChild(t); return box;
   }
+  // ---- certificate lock (keep identical in the Certificate Maker and the Verify page) ----
+  // Each certificate is stored as certificates/<tag>.json, encrypted with AES-GCM.
+  // The key and the file name both come from the certificate number through PBKDF2,
+  // so the file can only be found and opened by someone who has the number.
+  var LOCK = { salt: 'writtenwithlight.com/certificate/v1', iterations: 600000 };
+  function utf8(s) { return new TextEncoder().encode(s); }
+  function toHex(b) { var s = ''; for (var i = 0; i < b.length; i++) s += (b[i] < 16 ? '0' : '') + b[i].toString(16); return s; }
+  function toB64(b) { var s = ''; for (var i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
+  function fromB64(t) { var s = atob(t), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+  function lockKey(id) {
+    var c = window.crypto.subtle;
+    return c.importKey('raw', utf8(id), 'PBKDF2', false, ['deriveBits'])
+      .then(function (base) { return c.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: utf8(LOCK.salt), iterations: LOCK.iterations }, base, 512); })
+      .then(function (bits) {
+        bits = new Uint8Array(bits);
+        var tag = toHex(bits.subarray(32, 48));
+        return c.importKey('raw', bits.subarray(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt'])
+          .then(function (key) { return { key: key, tag: tag }; });
+      });
+  }
   function fmtDate(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return iso || '';
     var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
@@ -481,14 +501,20 @@ ul.task-list li input[type="checkbox"] {
     return d && f ? d + ' from ' + f : (d || (f ? 'from ' + f : ''));
   }
   function normalise(raw) { return String(raw || '').trim().toUpperCase().replace(/\s+/g, ''); }
-  var registryPromise = null;
-  function loadRegistry() {
-    if (!registryPromise) {
-      registryPromise = fetch(REGISTRY_URL, { cache: 'no-store' })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (j) { return Array.isArray(j) ? j : (j && Array.isArray(j.certificates) ? j.certificates : []); });
-    }
-    return registryPromise;
+  // Find and open the locked file for this number. Resolves to the record, or null if there is none.
+  function unlock(id) {
+    return lockKey(id).then(function (k) {
+      return fetch(LOCK_DIR + k.tag + '.json', { cache: 'no-store' }).then(function (r) {
+        if (r.status === 404) return null;
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (box) {
+          return window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(box.iv), additionalData: utf8(k.tag) }, k.key, fromB64(box.data));
+        }).then(function (plain) {
+          var rec = JSON.parse(new TextDecoder().decode(plain));
+          return rec && normalise(rec.id) === id ? rec : null;
+        });
+      });
+    });
   }
   function render(rec) {
     var status = String(rec.status || 'valid').toLowerCase(), frag = document.createDocumentFragment();
@@ -496,10 +522,10 @@ ul.task-list li input[type="checkbox"] {
     else if (status === 'revoked') frag.appendChild(statusBox('bad', 'Certificate revoked', 'Certificate ' + rec.id + ' has been withdrawn by the artist and is no longer valid.'));
     else frag.appendChild(statusBox('warn', 'Status: ' + status, 'Please contact the artist about certificate ' + rec.id + '.'));
     var card = el('section', 'record'); card.setAttribute('aria-label', 'Certificate details');
-    if (rec.image && IMG_PATH.test(rec.image)) {
+    if (rec.imageData && IMG_DATA.test(rec.imageData)) {
       card.classList.add('has-img');
       var mat = el('div', 'mat'), img = el('img');
-      img.src = '../' + rec.image; img.alt = 'Photograph of the artwork' + (rec.title ? ': ' + rec.title : ''); img.loading = 'lazy';
+      img.src = rec.imageData; img.alt = 'Photograph of the artwork' + (rec.title ? ': ' + rec.title : ''); img.loading = 'lazy';
       img.onerror = function () { mat.remove(); card.classList.remove('has-img'); };
       mat.appendChild(img); card.appendChild(mat);
     }
@@ -518,17 +544,18 @@ ul.task-list li input[type="checkbox"] {
   function verify(raw, pushUrl) {
     var id = normalise(raw); input.value = id;
     if (!id) { out.replaceChildren(); return; }
-    if (!ID_OK.test(id)) { out.replaceChildren(statusBox('bad', 'Not a valid certificate number', 'Certificate numbers look like PKS-0001.')); return; }
+    if (!ID_OK.test(id)) { out.replaceChildren(statusBox('bad', 'Not a valid certificate number', 'Certificate numbers look like 202612SA4821KQTX.')); return; }
     if (pushUrl) { try { history.replaceState(null, '', '?id=' + encodeURIComponent(id)); } catch (e) {} }
     out.replaceChildren(el('p', null, 'Checking…'));
-    loadRegistry().then(function (list) {
-      var rec = null;
-      for (var i = 0; i < list.length; i++) { if (list[i] && normalise(list[i].id) === id) { rec = list[i]; break; } }
+    if (!window.crypto || !window.crypto.subtle || !window.TextEncoder) {
+      out.replaceChildren(statusBox('warn', 'This browser cannot check certificates', 'Please open this page in an up-to-date browser such as Chrome, Safari, Firefox or Edge.'));
+      return;
+    }
+    unlock(id).then(function (rec) {
       if (rec) render(rec);
       else out.replaceChildren(statusBox('bad', 'No certificate with this number', 'No certificate numbered ' + id + ' is registered. Check the number on your certificate and try again.'));
     }).catch(function () {
-      registryPromise = null;
-      out.replaceChildren(statusBox('warn', 'Could not reach the registry', 'Please check your connection and try again.'));
+      out.replaceChildren(statusBox('warn', 'Could not check the certificate', 'Please check your connection and try again. If this keeps happening, contact me.'));
     });
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); verify(input.value, true); });
