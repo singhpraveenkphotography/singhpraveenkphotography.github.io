@@ -102,6 +102,23 @@
 
   /* ---------- lightbox (one for the whole page) ---------- */
   let lb = null, lbList = [], lbIndex = -1, lbToken = 0, lbFields = DEFAULT_META;
+  // Photo details are hidden until the visitor asks for them; the choice is remembered.
+  const META_KEY = 'pg.lightbox.details';
+  let showMeta = false;
+  try { showMeta = localStorage.getItem(META_KEY) === '1'; } catch (e) { /* storage blocked: start hidden */ }
+  function applyMeta() {
+    lb.classList.toggle('show-meta', showMeta);
+    const btn = $('.pg-lb-info', lb);
+    btn.setAttribute('aria-expanded', String(showMeta));
+    const label = showMeta ? 'Hide photo details' : 'Show photo details';
+    btn.setAttribute('aria-label', label); btn.title = `${label} (I)`;
+  }
+  function toggleMeta() {
+    if ($('.pg-lb-info', lb).hidden) return;
+    showMeta = !showMeta;
+    try { localStorage.setItem(META_KEY, showMeta ? '1' : '0'); } catch (e) { /* not remembered */ }
+    applyMeta(); fitSoon();
+  }
   function buildLightbox() {
     lb = document.createElement('div');
     lb.className = 'pg-lightbox';
@@ -116,11 +133,14 @@
         <span class="pg-lb-ring" aria-hidden="true"></span>
         <div class="pg-lb-frame">
           <img src="" alt="">
-          <dl class="pg-lb-meta" aria-label="Photo details"></dl>
+          <dl class="pg-lb-meta" id="pg-lb-meta" aria-label="Photo details"></dl>
         </div>
         <figcaption>
           <span class="pg-lb-title"></span><span class="pg-lb-caption"></span>
           <span class="pg-lb-counter"></span>
+          <button type="button" class="pg-lb-info" aria-controls="pg-lb-meta" aria-expanded="false" aria-label="Show photo details" title="Show photo details (I)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg>
+          </button>
           <span class="pg-lb-rights"></span>
         </figcaption>
         <div class="pg-lb-shop" hidden>
@@ -132,6 +152,8 @@
     document.body.appendChild(lb);
     $$('img', lb).forEach((im) => { im.draggable = false; });
     $('.pg-lb-close', lb).addEventListener('click', closeLb);
+    $('.pg-lb-info', lb).addEventListener('click', (e) => { e.stopPropagation(); toggleMeta(); });
+    applyMeta();
     $('.pg-lb-prev', lb).addEventListener('click', (e) => { e.stopPropagation(); step(-1); });
     $('.pg-lb-next', lb).addEventListener('click', (e) => { e.stopPropagation(); step(1); });
     lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
@@ -140,6 +162,7 @@
       if (e.key === 'Escape') closeLb();
       else if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'ArrowRight') step(1);
+      else if ((e.key === 'i' || e.key === 'I') && !e.ctrlKey && !e.metaKey && !e.altKey) toggleMeta();
     });
     let x0 = null;
     lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
@@ -165,6 +188,7 @@
       dl.appendChild(item);
     });
     dl.hidden = !dl.children.length;
+    $('.pg-lb-info', lb).hidden = dl.hidden;     // no details for this photo: no button
   }
   function renderShop(p) {
     const box = $('.pg-lb-shop', lb), links = $('.pg-lb-shop-links', lb);
