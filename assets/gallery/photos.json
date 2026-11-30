@@ -761,7 +761,8 @@
       "date_taken": "2025-11-02T17:31:39",
       "shop": {
         "Saatchi Art": "https://www.saatchiart.com/en-fr/art/Photography-Echoes-at-Dusk/3063431/14141195/view",
-        "Artfinder": "https://www.artfinder.com/product/echoes-at-dusk-f89df/"
+        "Artfinder": "https://www.artfinder.com/product/echoes-at-dusk-f89df/",
+        "ClickedArt": "https://clickedart.com/profile/print/echoes-at-dusk-81562"
       },
       "tags": [
         "night",
@@ -5110,5 +5111,5 @@
       ]
     }
   ],
-  "updated": "2026-11-24T20:58:04"
+  "updated": "2026-11-30T14:47:24"
 }
