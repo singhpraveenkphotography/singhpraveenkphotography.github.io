@@ -426,8 +426,9 @@ ul.task-list li input[type="checkbox"] {
     <!-- WHAT TO EXPECT. EDIT: change the reply time if you need to -->
     <p class="pg-expect-lede">I usually reply within <strong>two working days</strong>. To help me answer in one go, please include:</p>
     <ul class="pg-expect">
+      <!-- DIRECT SALES (on hold): was "Which photograph (its number or title), the size, paper or canvas, and the country it will be shipped to." -->
       <li><span class="pg-expect-h">Prints</span>
-        Which photograph (its number or title), the size, paper or canvas, and the country it will be shipped to.</li>
+        Which photograph (its number or title) and what you would like to know about it.</li>
       <li><span class="pg-expect-h">Licensing</span>
         Where the image will appear (book, magazine, website, advertising…), for how long, in which countries, and whether you need it exclusively. <a href="../licensing/">How licensing works</a>.</li>
       <li><span class="pg-expect-h">Commissions</span>
@@ -458,7 +459,7 @@ ul.task-list li input[type="checkbox"] {
       </div>
       <div class="pg-field pg-field--wide">
         <label for="enq-message">Message</label>
-        <textarea id="enq-message" name="message" rows="5" required="" maxlength="4000" placeholder="Size, paper, framing, where the print will hang…"></textarea>
+        <textarea id="enq-message" name="message" rows="5" required="" maxlength="4000" placeholder="Your message…"></textarea>
       </div>
       <!-- spam trap: real visitors never see or fill this -->
       <input class="pg-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -476,7 +477,7 @@ ul.task-list li input[type="checkbox"] {
         var kind = document.getElementById('enq-kind'), msg = document.getElementById('enq-message');
         if (!kind || !msg) return;
         var hints = {
-          'Print': 'Size, paper or canvas, framing, and the country for delivery…',
+          'Print': 'Which photograph, and what you would like to know about the print…',   // DIRECT SALES (on hold): was 'Size, paper or canvas, framing, and the country for delivery…'
           'Commission': 'What and where to photograph, your dates, and how the photographs will be used…',
           'Licensing': 'Where the image will appear, for how long, in which countries, exclusive or not…',
           'Collaboration': 'Tell me about your project or idea…',
