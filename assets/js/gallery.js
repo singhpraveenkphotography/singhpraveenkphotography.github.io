@@ -265,6 +265,7 @@
     bw: (p) => p.black_and_white,
     colour: (p) => !p.black_and_white,
     forsale: (p) => shopLinks(p).length > 0,
+    fineart: (p) => Number(p.fine_art) > 0,       // the Fine art prints selection ("fine_art": 1, 2, … in photos.json)
     newest: () => true,                         // every photo, newest first (see byNewest)
   };
   // newest first: most recent "added" date (set by process_photos.py), then the highest number
@@ -274,12 +275,17 @@
   };
   // data-place / data-tag on an element -> does photo p belong to it?
   const norm = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // data-only="fineart" (any FILTERS name) limits it further
   function inScope(el) {
     const places = (el.dataset.place || '').split('|').map(norm).filter(Boolean);
     const tags = (el.dataset.tag || '').split('|').map(norm).filter(Boolean);
+    const only = FILTERS[el.dataset.only] || null;
     return (p) => (!places.length || places.some((pl) => norm(p.location).includes(pl)))
-      && (!tags.length || tags.some((tg) => (p.tags || []).map(norm).includes(tg)));
+      && (!tags.length || tags.some((tg) => (p.tags || []).map(norm).includes(tg)))
+      && (!only || only(p));
   }
+  // the Fine art prints selection is shown in its chosen order (1, 2, 3 …)
+  const byFineArt = (a, b) => Number(a.fine_art) - Number(b.fine_art);
   const ratio = (p) => p.thumb.height / p.thumb.width;
   const shuffle = (a) => {
     const b = a.slice();
@@ -434,6 +440,7 @@
     const build = () => {
       let pool = all.filter(FILTERS[filter] || FILTERS.all);
       if (filter === 'newest') pool.sort(byNewest);
+      if (filter === 'fineart') pool.sort(byFineArt);
       // a "featured" grid on the home page skips photos already shown in "New work"
       if (filter === 'featured') {
         const shown = new Set($$('.pg-new-item').map((f) => f.dataset.id));
@@ -524,7 +531,7 @@
   // random when a group has more (e.g. 3 of the 4 themes)
   const usedCovers = new Set();
   $$('.pg-collections[data-random="true"]').forEach((ul) => {
-    const items = Array.from(ul.children);
+    const items = Array.from(ul.children).filter((li) => !$('.pg-collection[data-pin]', li));   // data-pin: stays first
     const isPlace = (li) => !!$('.pg-collection[data-place]', li);
     const per = parseInt(ul.dataset.perRow || '0', 10);
     [items.filter(isPlace), items.filter((li) => !isPlace(li))].forEach((group) => {
@@ -533,7 +540,7 @@
         if (per && i >= per) li.style.display = 'none';
       });
     });
-    $$('.pg-collection', ul).forEach((card) => { card.dataset.cover = 'random'; });
+    $$('.pg-collection:not([data-pin])', ul).forEach((card) => { card.dataset.cover = 'random'; });
   });
   $$('.pg-collection').forEach(async (card) => {
     let all;
