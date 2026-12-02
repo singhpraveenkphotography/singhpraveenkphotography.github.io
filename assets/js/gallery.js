@@ -208,9 +208,10 @@
     const nav = $('.navbar a[href$="contact/index.html"], .navbar a[href$="contact/"]');
     if (enq && nav) {
       const u = new URL(nav.href, location.href);
-      u.search = `?photo=${encodeURIComponent(p.id)}`; u.hash = 'enquiry';
+      u.search = `?about=licensing&photo=${encodeURIComponent(p.id)}`; u.hash = 'enquiry';
       enq.href = u.href;
-      enq.textContent = shopLinks(p).length ? 'Other sizes, framing or licensing? Enquire' : 'Enquire about a print or licence';
+      // DIRECT SALES (on hold): was 'Other sizes, framing or licensing? Enquire' / 'Enquire about a print or licence'
+      enq.textContent = shopLinks(p).length ? 'Licensing? Enquire' : 'Enquire about licensing';
     } else if (enq) enq.hidden = true;
   }
   function renderLb() {
