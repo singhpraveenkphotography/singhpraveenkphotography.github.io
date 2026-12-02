@@ -555,7 +555,8 @@
       "iso": 6400,
       "date_taken": "2025-10-18T17:57:51",
       "shop": {
-        "Saatchi Art": "https://www.saatchiart.com/en-fr/art/Photography-Meditating-Monk-Under-a-Sacred-Tree-at-Dusk/3063431/14131345/view"
+        "Saatchi Art": "https://www.saatchiart.com/en-fr/art/Photography-Meditating-Monk-Under-a-Sacred-Tree-at-Dusk/3063431/14131345/view",
+        "Artfinder": "https://www.artfinder.com/products/meditating-monk-under-a-sacred-tree-at-dusk"
       },
       "tags": [
         "night"
@@ -5123,5 +5124,5 @@
       ]
     }
   ],
-  "updated": "2026-12-02T00:20:27"
+  "updated": "2026-12-02T14:21:32"
 }
