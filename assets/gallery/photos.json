@@ -2407,7 +2407,8 @@
       },
       "tags": [
         "night"
-      ]
+      ],
+      "fine_art": 14
     },
     {
       "id": "058",
@@ -4725,7 +4726,8 @@
       "tags": [
         "monument"
       ],
-      "added": "2026-11-08"
+      "added": "2026-11-08",
+      "fine_art": 15
     },
     {
       "id": "114",
@@ -5082,7 +5084,8 @@
       ],
       "shop": {
         "Saatchi Art": "https://www.saatchiart.com/art/Photography-A-Last-Glow-Over-the-White-Cliffs/3063431/14488243/view"
-      }
+      },
+      "fine_art": 13
     },
     {
       "id": "123",
@@ -5163,8 +5166,137 @@
       "aperture": "f/13",
       "shutter_speed": "1/640 s",
       "iso": 800,
-      "date_taken": "2026-11-14T17:50:34"
+      "date_taken": "2026-11-14T17:50:34",
+      "tags": [
+        "landscape"
+      ]
+    },
+    {
+      "id": "125",
+      "file": "125.webp",
+      "original_name": "DSC_2009.png",
+      "source_sha1": "82de3477101640862951c74fb60e923f89171a64",
+      "title": "A path to stillness",
+      "caption": "",
+      "location": "Etretat, Normandy, France",
+      "featured": false,
+      "black_and_white": false,
+      "copyright_year": 2026,
+      "copyright": "© 2026 Praveen Kumar Singh",
+      "added": "2026-12-05",
+      "full": {
+        "src": "full/125.webp",
+        "width": 2000,
+        "height": 1500,
+        "bytes": 1367322,
+        "format": "webp",
+        "quality": 95
+      },
+      "thumb": {
+        "src": "thumbs/125.webp",
+        "width": 800,
+        "height": 600,
+        "bytes": 102394,
+        "format": "webp",
+        "quality": 85
+      },
+      "aspect_ratio": 1.3332,
+      "camera": "Nikon Z5_2",
+      "lens": "NIKKOR Z 24-200mm f/4-6.3 VR",
+      "focal_length": "155 mm",
+      "focal_length_35mm": "155 mm",
+      "aperture": "f/8",
+      "shutter_speed": "1/80 s",
+      "iso": 200,
+      "date_taken": "2026-11-14T14:11:27",
+      "tags": [
+        "landscape"
+      ]
+    },
+    {
+      "id": "126",
+      "file": "126.webp",
+      "original_name": "DSC_2129.png",
+      "source_sha1": "6a2de11b98f27158515ed5b4345fed5462aa4b70",
+      "title": "Cliffs of stillness",
+      "caption": "",
+      "location": "Etretat, Normandy, France",
+      "featured": false,
+      "black_and_white": false,
+      "copyright_year": 2026,
+      "copyright": "© 2026 Praveen Kumar Singh",
+      "added": "2026-12-05",
+      "full": {
+        "src": "full/126.webp",
+        "width": 2000,
+        "height": 1333,
+        "bytes": 787898,
+        "format": "webp",
+        "quality": 95
+      },
+      "thumb": {
+        "src": "thumbs/126.webp",
+        "width": 800,
+        "height": 533,
+        "bytes": 99122,
+        "format": "webp",
+        "quality": 93
+      },
+      "aspect_ratio": 1.5,
+      "camera": "Nikon Z5_2",
+      "lens": "NIKKOR Z 24-200mm f/4-6.3 VR",
+      "focal_length": "82 mm",
+      "focal_length_35mm": "82 mm",
+      "aperture": "f/8",
+      "shutter_speed": "1/800 s",
+      "iso": 200,
+      "date_taken": "2026-11-14T16:03:19",
+      "tags": [
+        "landscape"
+      ]
+    },
+    {
+      "id": "127",
+      "file": "127.webp",
+      "original_name": "DSC_2262.png",
+      "source_sha1": "4149e8a539860e37da4b103ce5a1f3595be180b6",
+      "title": "The last light along a Norman Street",
+      "caption": "",
+      "location": "Etretat, Normandy, France",
+      "featured": false,
+      "black_and_white": false,
+      "copyright_year": 2026,
+      "copyright": "© 2026 Praveen Kumar Singh",
+      "added": "2026-12-05",
+      "full": {
+        "src": "full/127.webp",
+        "width": 2000,
+        "height": 1333,
+        "bytes": 916064,
+        "format": "webp",
+        "quality": 95
+      },
+      "thumb": {
+        "src": "thumbs/127.webp",
+        "width": 800,
+        "height": 533,
+        "bytes": 100246,
+        "format": "webp",
+        "quality": 85
+      },
+      "aspect_ratio": 1.4999,
+      "camera": "Nikon Z5_2",
+      "lens": "NIKKOR Z 24-200mm f/4-6.3 VR",
+      "focal_length": "24 mm",
+      "focal_length_35mm": "24 mm",
+      "aperture": "f/13",
+      "shutter_speed": "1/40 s",
+      "iso": 800,
+      "date_taken": "2026-11-14T17:55:11",
+      "tags": [
+        "street"
+      ]
     }
   ],
-  "updated": "2026-12-04T22:12:41"
+  "updated": "2026-12-05T00:57:23"
 }
