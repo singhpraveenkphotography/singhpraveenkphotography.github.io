@@ -4445,7 +4445,7 @@
       "file": "107.webp",
       "original_name": "DSC_0011.png",
       "source_sha1": "8f9c64bbbc5da96428c717e13d093894af1ec220",
-      "title": "",
+      "title": "Eiffel Tower from Trocadero",
       "caption": "",
       "location": "7th Arrondissement, Paris, France",
       "featured": false,
@@ -4486,7 +4486,7 @@
       "file": "108.webp",
       "original_name": "DSC_0037.png",
       "source_sha1": "becf229cb59a9943e6409f6d7147df6ebb8163e3",
-      "title": "",
+      "title": "Eiffel Tower under blue sky",
       "caption": "",
       "location": "7th Arrondissement, Paris, France",
       "featured": false,
@@ -4524,7 +4524,7 @@
       "file": "109.webp",
       "original_name": "DSC_0097.png",
       "source_sha1": "61ea20d258caac452ced53959506a0b4fa5ba079",
-      "title": "",
+      "title": "La France Renaissante",
       "caption": "",
       "location": "7th Arrondissement, Paris, France",
       "featured": false,
@@ -4562,7 +4562,7 @@
       "file": "110.webp",
       "original_name": "DSC_0142.png",
       "source_sha1": "bbd128b95f40ba8f65dd0979e9cc366526444d14",
-      "title": "",
+      "title": "Eiffel Tower and Seine River at evening",
       "caption": "",
       "location": "7th Arrondissement, Paris, France",
       "featured": false,
@@ -4603,7 +4603,7 @@
       "file": "111.webp",
       "original_name": "DSC_0149.png",
       "source_sha1": "f5d6f8b8d6ccf9719589de9eb4ba74729d2b3bcb",
-      "title": "",
+      "title": "Bir Hakeim Bridge with Metro Line 6",
       "caption": "",
       "location": "7th Arrondissement, Paris, France",
       "featured": false,
@@ -4732,7 +4732,7 @@
       "file": "114.webp",
       "original_name": "DSC_1220.png",
       "source_sha1": "3d28b524e351ff9d86c6ebf1e32a5b6d3a9c67b1",
-      "title": "",
+      "title": "Wardrobe of Nizam of Hyderabad",
       "caption": "",
       "location": "Hyderabad, India",
       "featured": false,
@@ -4811,7 +4811,7 @@
       "file": "116.webp",
       "original_name": "DSC_1333.png",
       "source_sha1": "1f83b824fddfe83253ee9aa3d1cbaf35490505bf",
-      "title": "",
+      "title": "The Pride of Punjab",
       "caption": "",
       "location": "Amritsar, India",
       "featured": false,
@@ -4849,7 +4849,7 @@
       "file": "117.webp",
       "original_name": "DSC_1383.png",
       "source_sha1": "4e6addc8982e3883dc7f65925acd7ce31f575ee0",
-      "title": "",
+      "title": "Light Through the Leaves",
       "caption": "",
       "location": "Amritsar, India",
       "featured": false,
@@ -4887,7 +4887,7 @@
       "file": "118.webp",
       "original_name": "DSC_1398.png",
       "source_sha1": "086c86f033c3e744662f3307119286f610642fbd",
-      "title": "",
+      "title": "The Daily Rhythm",
       "caption": "",
       "location": "Amritsar, India",
       "featured": false,
@@ -4926,7 +4926,7 @@
       "file": "119.webp",
       "original_name": "DSC_1684.png",
       "source_sha1": "ef25f57fed2ad9772da9ba789f723dc0dbe3dc9e",
-      "title": "",
+      "title": "Into the Twilight",
       "caption": "",
       "location": "Roorkee, India",
       "featured": false,
@@ -4964,7 +4964,7 @@
       "file": "120.webp",
       "original_name": "DSC_0037_01.png",
       "source_sha1": "30181497eb8fe3a9d54b5212cdff273dec5a9af5",
-      "title": "",
+      "title": "Whispers of Spring",
       "caption": "",
       "location": "Verrières-le-Buisson, France",
       "featured": false,
@@ -5043,31 +5043,32 @@
       "id": "122",
       "file": "122.webp",
       "original_name": "DSC_2246.png",
-      "source_sha1": "58b92e009b9ffb2c7de53b45ae3b69bb884745c0",
-      "title": "Sunset Over the White Chalk Cliffs of Étretat, France",
+      "source_sha1": "4cc4124b3f37ac27a7a8020efa8eed40314faf51",
+      "title": "A Last Glow Over the White Cliffs",
       "caption": "",
       "location": "Etretat, Normandy, France",
       "featured": true,
       "black_and_white": false,
       "copyright_year": 2026,
       "copyright": "© 2026 Praveen Kumar Singh",
+      "added": "2026-11-17",
       "full": {
         "src": "full/122.webp",
         "width": 2000,
-        "height": 1333,
-        "bytes": 480892,
+        "height": 1500,
+        "bytes": 607986,
         "format": "webp",
         "quality": 95
       },
       "thumb": {
         "src": "thumbs/122.webp",
         "width": 800,
-        "height": 533,
-        "bytes": 67558,
+        "height": 600,
+        "bytes": 112396,
         "format": "webp",
-        "quality": 93
+        "quality": 95
       },
-      "aspect_ratio": 1.5001,
+      "aspect_ratio": 1.3333,
       "camera": "Nikon Z5_2",
       "lens": "NIKKOR Z 24-200mm f/4-6.3 VR",
       "focal_length": "24 mm",
@@ -5079,7 +5080,9 @@
       "tags": [
         "landscape"
       ],
-      "added": "2026-11-17"
+      "shop": {
+        "Saatchi Art": "https://www.saatchiart.com/art/Photography-A-Last-Glow-Over-the-White-Cliffs/3063431/14488243/view"
+      }
     },
     {
       "id": "123",
@@ -5122,7 +5125,46 @@
       "tags": [
         "landscape"
       ]
+    },
+    {
+      "id": "124",
+      "file": "124.webp",
+      "original_name": "DSC_2248.png",
+      "source_sha1": "a22c91af43dbaafb95ec767fe12574a6eea0d008",
+      "title": "The Quiet Shore",
+      "caption": "",
+      "location": "Etretat, Normandy, France",
+      "featured": false,
+      "black_and_white": false,
+      "copyright_year": 2026,
+      "copyright": "© 2026 Praveen Kumar Singh",
+      "added": "2026-12-04",
+      "full": {
+        "src": "full/124.webp",
+        "width": 1500,
+        "height": 2000,
+        "bytes": 489110,
+        "format": "webp",
+        "quality": 95
+      },
+      "thumb": {
+        "src": "thumbs/124.webp",
+        "width": 600,
+        "height": 800,
+        "bytes": 81098,
+        "format": "webp",
+        "quality": 94
+      },
+      "aspect_ratio": 0.75,
+      "camera": "Nikon Z5_2",
+      "lens": "NIKKOR Z 24-200mm f/4-6.3 VR",
+      "focal_length": "24 mm",
+      "focal_length_35mm": "24 mm",
+      "aperture": "f/13",
+      "shutter_speed": "1/640 s",
+      "iso": 800,
+      "date_taken": "2026-11-14T17:50:34"
     }
   ],
-  "updated": "2026-12-02T14:26:48"
+  "updated": "2026-12-04T20:50:46"
 }
