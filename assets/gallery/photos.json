@@ -5253,7 +5253,11 @@
       "date_taken": "2026-11-14T16:03:19",
       "tags": [
         "landscape"
-      ]
+      ],
+      "shop": {
+        "Saatchi Art": "https://www.saatchiart.com/en-fr/art/Photography-Cliffs-of-stillness/3063431/14489197/view"
+      },
+      "fine_art": 16
     },
     {
       "id": "127",
@@ -5298,5 +5302,5 @@
       ]
     }
   ],
-  "updated": "2026-12-05T00:57:23"
+  "updated": "2026-12-05T01:28:57"
 }
